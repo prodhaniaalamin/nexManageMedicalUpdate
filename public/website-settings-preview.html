@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Settings Preview</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .settings-nav {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .settings-nav .nav-link {
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+            margin: 0 2px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            padding: 0.5rem 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .settings-nav .nav-link:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .settings-nav .nav-link.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: #f0f0ff;
+        }
+
+        .upload-area.large {
+            padding: 3rem;
+        }
+
+        .upload-content i {
+            font-size: 3rem;
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .upload-content p {
+            margin: 0.5rem 0;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .upload-content small {
+            color: #6c757d;
+        }
+
+        .current-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .social-inputs .input-group-text {
+            width: 45px;
+            justify-content: center;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .form-control-color {
+            width: 60px;
+            height: 38px;
+        }
+
+        .social-input-group {
+            margin-bottom: 1rem;
+        }
+
+        .social-input-group .input-group-text {
+            width: 45px;
+            justify-content: center;
+        }
+
+        .remove-social {
+            background: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+        .remove-social:hover {
+            background: #c82333;
+            border-color: #bd2130;
+        }
+
+        @media (max-width: 768px) {
+            .settings-nav .nav-link {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.5rem;
+                margin: 1px;
+            }
+            
+            .settings-nav .nav-link i {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title mb-0">
+                            <i class="fas fa-globe me-2"></i>Website Settings
+                        </h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <!-- Settings Navigation Tabs -->
+                        <div class="settings-nav">
+                            <nav class="nav nav-pills nav-fill" id="settingsTab" role="tablist">
+                                <button class="nav-link active" id="logo-tab" data-bs-toggle="pill" data-bs-target="#logo" type="button" role="tab" aria-controls="logo" aria-selected="true">
+                                    <i class="fas fa-image me-2"></i>Logo & Favicon
+                                </button>
+                                <button class="nav-link" id="error-tab" data-bs-toggle="pill" data-bs-target="#error" type="button" role="tab" aria-controls="error" aria-selected="false">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>404 Page Photo
+                                </button>
+                                <button class="nav-link" id="banner-tab" data-bs-toggle="pill" data-bs-target="#banner" type="button" role="tab" aria-controls="banner" aria-selected="false">
+                                    <i class="fas fa-panorama me-2"></i>Banner
+                                </button>
+                                <button class="nav-link" id="homepage-tab" data-bs-toggle="pill" data-bs-target="#homepage" type="button" role="tab" aria-controls="homepage" aria-selected="false">
+                                    <i class="fas fa-home me-2"></i>Home Page Setup
+                                </button>
+                            </nav>
+                            <nav class="nav nav-pills nav-fill mt-2" role="tablist">
+                                <button class="nav-link" id="topbar-tab" data-bs-toggle="pill" data-bs-target="#topbar" type="button" role="tab" aria-controls="topbar" aria-selected="false">
+                                    <i class="fas fa-share-alt me-2"></i>Top Bar & Social
+                                </button>
+                                <button class="nav-link" id="footer-tab" data-bs-toggle="pill" data-bs-target="#footer" type="button" role="tab" aria-controls="footer" aria-selected="false">
+                                    <i class="fas fa-grip-horizontal me-2"></i>Footer
+                                </button>
+                                <button class="nav-link" id="map-tab" data-bs-toggle="pill" data-bs-target="#map" type="button" role="tab" aria-controls="map" aria-selected="false">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Map
+                                </button>
+                                <button class="nav-link" id="cookie-tab" data-bs-toggle="pill" data-bs-target="#cookie" type="button" role="tab" aria-controls="cookie" aria-selected="false">
+                                    <i class="fas fa-cookie-bite me-2"></i>Cookie Consent
+                                </button>
+                            </nav>
+                            <nav class="nav nav-pills nav-fill mt-2" role="tablist">
+                                <button class="nav-link" id="google-tab" data-bs-toggle="pill" data-bs-target="#google" type="button" role="tab" aria-controls="google" aria-selected="false">
+                                    <i class="fab fa-google me-2"></i>Google Settings
+                                </button>
+                                <button class="nav-link" id="tawk-tab" data-bs-toggle="pill" data-bs-target="#tawk" type="button" role="tab" aria-controls="tawk" aria-selected="false">
+                                    <i class="fas fa-comments me-2"></i>Tawk Live Chat
+                                </button>
+                                <button class="nav-link" id="other-tab" data-bs-toggle="pill" data-bs-target="#other" type="button" role="tab" aria-controls="other" aria-selected="false">
+                                    <i class="fas fa-cogs me-2"></i>Other
+                                </button>
+                            </nav>
+                        </div>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content p-4" id="settingsTabContent">
+                            <!-- Logo & Favicon Tab -->
+                            <div class="tab-pane fade show active" id="logo" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="upload-section">
+                                            <h5><i class="fas fa-image me-2"></i>Website Logo</h5>
+                                            <div class="upload-area" onclick="document.getElementById('logo-input').click()">
+                                                <div class="upload-content">
+                                                    <i class="fas fa-cloud-upload-alt"></i>
+                                                    <p>Click to upload logo</p>
+                                                    <small>Recommended: 200x60px, PNG/JPG</small>
+                                                </div>
+                                                <input type="file" id="logo-input" accept="image/*" style="display: none;">
+                                            </div>
+                                            <div class="current-image mt-3">
+                                                <img src="https://via.placeholder.com/200x60/4f46e5/ffffff?text=LOGO" alt="Current Logo" class="img-thumbnail">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="upload-section">
+                                            <h5><i class="fas fa-star me-2"></i>Website Favicon</h5>
+                                            <div class="upload-area" onclick="document.getElementById('favicon-input').click()">
+                                                <div class="upload-content">
+                                                    <i class="fas fa-cloud-upload-alt"></i>
+                                                    <p>Click to upload favicon</p>
+                                                    <small>Recommended: 32x32px, ICO/PNG</small>
+                                                </div>
+                                                <input type="file" id="favicon-input" accept="image/*" style="display: none;">
+                                            </div>
+                                            <div class="current-image mt-3">
+                                                <img src="https://via.placeholder.com/32x32/4f46e5/ffffff?text=F" alt="Current Favicon" class="img-thumbnail">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-end mt-4">
+                                    <button type="button" class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Save Changes
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 404 Page Photo Tab -->
+                            <div class="tab-pane fade" id="error" role="tabpanel">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-8">
+                                        <div class="upload-section">
+                                            <h5><i class="fas fa-exclamation-triangle me-2"></i>404 Error Page Image</h5>
+                                            <div class="upload-area large" onclick="document.getElementById('error-input').click()">
+                                                <div class="upload-content">
+                                                    <i class="fas fa-cloud-upload-alt"></i>
+                                                    <p>Click to upload 404 page image</p>
+                                                    <small>Recommended: 800x600px, PNG/JPG</small>
+                                                </div>
+                                                <input type="file" id="error-input" accept="image/*" style="display: none;">
+                                            </div>
+                                            <div class="current-image mt-3">
+                                                <img src="https://via.placeholder.com/400x300/4f46e5/ffffff?text=404+IMAGE" alt="Current 404 Image" class="img-thumbnail">
+                                            </div>
+                                        </div>
+                                        <div class="text-end mt-4">
+                                            <button type="button" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>Save Changes
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Banner Tab -->
+                            <div class="tab-pane fade" id="banner" role="tabpanel">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-10">
+                                        <div class="upload-section">
+                                            <h5><i class="fas fa-panorama me-2"></i>Website Banner</h5>
+                                            <div class="upload-area large" onclick="document.getElementById('banner-input').click()">
+                                                <div class="upload-content">
+                                                    <i class="fas fa-cloud-upload-alt"></i>
+                                                    <p>Click to upload banner image</p>
+                                                    <small>Recommended: 1920x600px, PNG/JPG</small>
+                                                </div>
+                                                <input type="file" id="banner-input" accept="image/*" style="display: none;">
+                                            </div>
+                                            <div class="current-image mt-3">
+                                                <img src="https://via.placeholder.com/600x200/4f46e5/ffffff?text=BANNER+IMAGE" alt="Current Banner" class="img-thumbnail w-100">
+                                            </div>
+                                        </div>
+                                        <div class="text-end mt-4">
+                                            <button type="button" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>Save Changes
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Home Page Setup Tab -->
+                            <div class="tab-pane fade" id="homepage" role="tabpanel">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-8">
+                                        <form>
+                                            <div class="mb-4">
+                                                <label for="seo-title" class="form-label">
+                                                    <i class="fas fa-heading me-2"></i>SEO Title
+                                                </label>
+                                                <input type="text" class="form-control" id="seo-title" placeholder="Enter SEO title for homepage">
+                                                <div class="form-text">Recommended length: 50-60 characters</div>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label for="seo-description" class="form-label">
+                                                    <i class="fas fa-align-left me-2"></i>SEO Meta Description
+                                                </label>
+                                                <textarea class="form-control" id="seo-description" rows="4" placeholder="Enter SEO meta description for homepage"></textarea>
+                                                <div class="form-text">Recommended length: 150-160 characters</div>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Save Changes
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Top Bar & Social Media Tab -->
+                            <div class="tab-pane fade" id="topbar" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-info-circle me-2"></i>Contact Information</h5>
+                                        <form>
+                                            <div class="mb-3">
+                                                <label for="top-email" class="form-label">
+                                                    <i class="fas fa-envelope me-2"></i>Email
+                                                </label>
+                                                <input type="email" class="form-control" id="top-email" placeholder="Enter email address">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="top-mobile" class="form-label">
+                                                    <i class="fas fa-phone me-2"></i>Mobile
+                                                </label>
+                                                <input type="tel" class="form-control" id="top-mobile" placeholder="Enter mobile number">
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-share-alt me-2"></i>Social Media Links</h5>
+                                        <div class="social-inputs" id="social-container">
+                                            <!-- Dynamic social media inputs will be added here -->
+                                        </div>
+                                        <button type="button" class="btn btn-outline-primary btn-sm" onclick="addSocialInput()">
+                                            <i class="fas fa-plus me-2"></i>Add Social Media Link
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-end mt-4">
+                                    <button type="button" class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Save Changes
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Footer Tab -->
+                            <div class="tab-pane fade" id="footer" role="tabpanel">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-8">
+                                        <form>
+                                            <div class="mb-3">
+                                                <label for="footer-email" class="form-label">
+                                                    <i class="fas fa-envelope me-2"></i>Footer Email
+                                                </label>
+                                                <input type="email" class="form-control" id="footer-email" placeholder="Enter footer email">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="footer-phone" class="form-label">
+                                                    <i class="fas fa-phone me-2"></i>Footer Phone
+                                                </label>
+                                                <input type="tel" class="form-control" id="footer-phone" placeholder="Enter footer phone">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="footer-address" class="form-label">
+                                                    <i class="fas fa-map-marker-alt me-2"></i>Footer Address
+                                                </label>
+                                                <textarea class="form-control" id="footer-address" rows="3" placeholder="Enter footer address"></textarea>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="copyright-text" class="form-label">
+                                                    <i class="fas fa-copyright me-2"></i>Copyright Text
+                                                </label>
+                                                <input type="text" class="form-control" id="copyright-text" placeholder="Enter copyright text">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="footer-text" class="form-label">
+                                                    <i class="fas fa-align-left me-2"></i>Footer Text
+                                                </label>
+                                                <textarea class="form-control" id="footer-text" rows="4" placeholder="Enter footer description text"></textarea>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Save Changes
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Map Tab -->
+                            <div class="tab-pane fade" id="map" role="tabpanel">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-8">
+                                        <form>
+                                            <div class="mb-3">
+                                                <label for="map-embed" class="form-label">
+                                                    <i class="fas fa-map me-2"></i>Google Map Embed Code
+                                                </label>
+                                                <textarea class="form-control" id="map-embed" rows="6" placeholder="Paste your Google Map embed code here"></textarea>
+                                                <div class="form-text">
+                                                    Go to Google Maps → Share → Embed a map → Copy HTML
+                                                </div>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Save Changes
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cookie Consent Tab -->
+                            <div class="tab-pane fade" id="cookie" role="tabpanel">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-8">
+                                        <form>
+                                            <div class="mb-3">
+                                                <label for="cookie-message" class="form-label">
+                                                    <i class="fas fa-cookie-bite me-2"></i>Cookie Consent Message
+                                                </label>
+                                                <textarea class="form-control" id="cookie-message" rows="4" placeholder="Enter cookie consent message"></textarea>
+                                                <div class="form-text">
+                                                    This message will be displayed in the cookie consent banner
+                                                </div>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Save Changes
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Google Settings Tab -->
+                            <div class="tab-pane fade" id="google" role="tabpanel">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-8">
+                                        <form>
+                                            <div class="mb-4">
+                                                <label for="google-analytics" class="form-label">
+                                                    <i class="fab fa-google me-2"></i>Google Analytics Tracking ID
+                                                </label>
+                                                <input type="text" class="form-control" id="google-analytics" placeholder="G-XXXXXXXXXX">
+                                                <div class="form-text">Enter your Google Analytics 4 Measurement ID</div>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label for="google-gtm" class="form-label">
+                                                    <i class="fas fa-tag me-2"></i>Google Tag Manager ID
+                                                </label>
+                                                <input type="text" class="form-control" id="google-gtm" placeholder="GTM-XXXXXXX">
+                                                <div class="form-text">Enter your Google Tag Manager Container ID</div>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label for="google-recaptcha" class="form-label">
+                                                    <i class="fas fa-shield-alt me-2"></i>Google reCAPTCHA Site Key
+                                                </label>
+                                                <input type="text" class="form-control" id="google-recaptcha" placeholder="6Lc...">
+                                                <div class="form-text">Enter your Google reCAPTCHA v2 Site Key</div>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Save Changes
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tawk Live Chat Tab -->
+                            <div class="tab-pane fade" id="tawk" role="tabpanel">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-8">
+                                        <form>
+                                            <div class="mb-3">
+                                                <label for="tawk-code" class="form-label">
+                                                    <i class="fas fa-comments me-2"></i>Tawk.to Widget Code
+                                                </label>
+                                                <textarea class="form-control" id="tawk-code" rows="6" placeholder="Paste your Tawk.to widget code here"></textarea>
+                                                <div class="form-text">
+                                                    Copy the widget code from your Tawk.to dashboard
+                                                </div>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Save Changes
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Other Settings Tab -->
+                            <div class="tab-pane fade" id="other" role="tabpanel">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-8">
+                                        <form>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-4">
+                                                        <label class="form-label">
+                                                            <i class="fas fa-spinner me-2"></i>Preloader Settings
+                                                        </label>
+                                                        <div class="form-check form-switch mb-3">
+                                                            <input class="form-check-input" type="checkbox" id="preloader-toggle">
+                                                            <label class="form-check-label" for="preloader-toggle">
+                                                                Enable Preloader
+                                                            </label>
+                                                        </div>
+                                                        
+                                                        <!-- Preloader Image Upload -->
+                                                        <div class="upload-area" onclick="document.getElementById('preloader-image').click()">
+                                                            <input type="file" id="preloader-image" accept="image/*,video/*,.gif" style="display: none;">
+                                                            <div class="upload-content">
+                                                                <i class="fas fa-spinner fa-spin"></i>
+                                                                <p>Upload Preloader Image/GIF/Video</p>
+                                                                <small>Click to browse or drag & drop<br>Supports: JPG, PNG, GIF, MP4, WebM</small>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <!-- Current Preloader Preview -->
+                                                        <div class="current-image mt-3" id="preloader-preview" style="display: none;">
+                                                            <p class="mb-2"><strong>Current Preloader:</strong></p>
+                                                            <div id="preloader-display"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mb-4">
+                                                        <label for="layout-direction" class="form-label">
+                                                            <i class="fas fa-arrows-alt-h me-2"></i>Layout Direction
+                                                        </label>
+                                                        <select class="form-select" id="layout-direction">
+                                                            <option value="ltr">Left to Right (LTR)</option>
+                                                            <option value="rtl">Right to Left (RTL)</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-4">
+                                                        <label for="theme-color" class="form-label">
+                                                            <i class="fas fa-palette me-2"></i>Theme Color
+                                                        </label>
+                                                        <input type="color" class="form-control form-control-color" id="theme-color" value="#4f46e5">
+                                                    </div>
+                                                    <div class="mb-4">
+                                                        <label for="currency-symbol" class="form-label">
+                                                            <i class="fas fa-dollar-sign me-2"></i>Currency Symbol
+                                                        </label>
+                                                        <select class="form-select" id="currency-symbol">
+                                                            <option value="$">$ (USD)</option>
+                                                            <option value="€">€ (EUR)</option>
+                                                            <option value="£">£ (GBP)</option>
+                                                            <option value="₹">₹ (INR)</option>
+                                                            <option value="৳">৳ (BDT)</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="text-end">
+                                                <button type="button" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Save Changes
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Social Media Platform Options
+        const socialPlatforms = [
+            { name: 'Facebook', icon: 'fab fa-facebook-f', color: '#1877f2', placeholder: 'https://facebook.com/yourpage' },
+            { name: 'Twitter', icon: 'fab fa-twitter', color: '#1da1f2', placeholder: 'https://twitter.com/yourusername' },
+            { name: 'Instagram', icon: 'fab fa-instagram', color: '#e4405f', placeholder: 'https://instagram.com/yourusername' },
+            { name: 'LinkedIn', icon: 'fab fa-linkedin-in', color: '#0077b5', placeholder: 'https://linkedin.com/in/yourprofile' },
+            { name: 'YouTube', icon: 'fab fa-youtube', color: '#ff0000', placeholder: 'https://youtube.com/c/yourchannel' },
+            { name: 'TikTok', icon: 'fab fa-tiktok', color: '#000000', placeholder: 'https://tiktok.com/@yourusername' },
+            { name: 'WhatsApp', icon: 'fab fa-whatsapp', color: '#25d366', placeholder: 'https://wa.me/1234567890' },
+            { name: 'Telegram', icon: 'fab fa-telegram-plane', color: '#0088cc', placeholder: 'https://t.me/yourusername' },
+            { name: 'Pinterest', icon: 'fab fa-pinterest-p', color: '#bd081c', placeholder: 'https://pinterest.com/yourprofile' },
+            { name: 'Snapchat', icon: 'fab fa-snapchat-ghost', color: '#fffc00', placeholder: 'https://snapchat.com/add/yourusername' }
+        ];
+
+        let socialCounter = 0;
+
+        function addSocialInput() {
+            const container = document.getElementById('social-container');
+            const socialId = 'social-' + socialCounter++;
+            
+            const socialDiv = document.createElement('div');
+            socialDiv.className = 'social-input-group mb-3';
+            socialDiv.id = socialId;
+            
+            socialDiv.innerHTML = `
+                <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <select class="form-select" onchange="updateSocialIcon('${socialId}', this.value)">
+                            <option value="">Select Platform</option>
+                            ${socialPlatforms.map((platform, index) => 
+                                `<option value="${index}">${platform.name}</option>`
+                            ).join('')}
+                        </select>
+                    </div>
+                    <div class="col-md-7 mb-2">
+                        <div class="input-group">
+                            <span class="input-group-text" id="icon-${socialId}">
+                                <i class="fas fa-link"></i>
+                            </span>
+                            <input type="url" class="form-control" placeholder="Enter social media URL" id="input-${socialId}">
+                        </div>
+                    </div>
+                    <div class="col-md-1 mb-2">
+                        <button type="button" class="btn btn-sm remove-social" onclick="removeSocialInput('${socialId}')" title="Remove">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(socialDiv);
+        }
+
+        function updateSocialIcon(socialId, platformIndex) {
+            if (platformIndex === '') return;
+            
+            const platform = socialPlatforms[platformIndex];
+            const iconSpan = document.getElementById('icon-' + socialId);
+            const input = document.getElementById('input-' + socialId);
+            
+            iconSpan.innerHTML = `<i class="${platform.icon}" style="color: ${platform.color}"></i>`;
+            input.placeholder = platform.placeholder;
+        }
+
+        function removeSocialInput(socialId) {
+            const element = document.getElementById(socialId);
+            if (element) {
+                element.remove();
+            }
+        }
+
+        // Tab switching functionality
+        function switchTab(tabId, targetId) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-link').forEach(tab => {
+                tab.classList.remove('active');
+                tab.setAttribute('aria-selected', 'false');
+            });
+            
+            // Hide all tab content
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('show', 'active');
+            });
+            
+            // Activate clicked tab
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById(tabId).setAttribute('aria-selected', 'true');
+            
+            // Show target content
+            document.getElementById(targetId).classList.add('show', 'active');
+        }
+
+        // Preloader image preview function
+        function handlePreloaderUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const previewContainer = document.getElementById('preloader-preview');
+            const displayContainer = document.getElementById('preloader-display');
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const fileType = file.type;
+                let previewHTML = '';
+                
+                if (fileType.startsWith('image/')) {
+                    previewHTML = `<img src="${e.target.result}" alt="Preloader" style="max-width: 200px; max-height: 200px; border-radius: 8px;">`;
+                } else if (fileType.startsWith('video/')) {
+                    previewHTML = `<video controls style="max-width: 200px; max-height: 200px; border-radius: 8px;">
+                                    <source src="${e.target.result}" type="${fileType}">
+                                    Your browser does not support the video tag.
+                                  </video>`;
+                }
+                
+                displayContainer.innerHTML = previewHTML;
+                previewContainer.style.display = 'block';
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        // Add one social input by default
+        document.addEventListener('DOMContentLoaded', function() {
+            addSocialInput();
+            
+            // Add event listener for preloader image upload
+            const preloaderInput = document.getElementById('preloader-image');
+            if (preloaderInput) {
+                preloaderInput.addEventListener('change', handlePreloaderUpload);
+            }
+            
+            // Add click event listeners to all tabs
+            document.querySelectorAll('.nav-link').forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('data-bs-target').substring(1);
+                    switchTab(this.id, targetId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
