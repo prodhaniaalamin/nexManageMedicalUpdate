@@ -698,6 +698,12 @@
                             Image Gallery
                         </a>
                         @endif
+                        @if(Auth::user()->hasPermission('insurance'))
+                        <a href="{{ route('admin.insurance') }}" class="dropdown-item-custom {{ request()->routeIs('admin.insurance*') ? 'active' : '' }}">
+                            <i class="fas fa-shield-heart"></i>
+                            Insurance
+                        </a>
+                        @endif
                         @if(Auth::user()->hasPermission('testimonial'))
                         <a href="{{ route('admin.testimonial') }}" class="dropdown-item-custom {{ request()->routeIs('admin.testimonial*') ? 'active' : '' }}">
                             <i class="fas fa-star"></i>

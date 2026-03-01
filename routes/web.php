@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\VideoController;
 use App\Http\Controllers\Admin\CaseStudyController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SectionMenuController;
+use App\Http\Controllers\Admin\InsuranceController;
 use App\Http\Controllers\PolicyController;
 
 // Frontend Routes
@@ -67,6 +68,7 @@ Route::get('/case-study/detail/{id}', [HomeController::class, 'caseStudyDetail']
 Route::get('/pricing', [HomeController::class, 'pricing']);
 Route::get('/product', [HomeController::class, 'product'])->name('product');
 Route::get('/product/{id}', [HomeController::class, 'productDetail'])->name('product.detail');
+Route::get('/insurance', [HomeController::class, 'insurance'])->name('insurance');
 
 // User Dashboard (Breeze)
 Route::get('/dashboard', function () {
@@ -271,6 +273,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/image-gallery/images', [\App\Http\Controllers\Admin\ImageController::class, 'store'])->name('image-gallery.store');
         Route::put('/image-gallery/images/{image}', [\App\Http\Controllers\Admin\ImageController::class, 'update'])->name('image-gallery.update');
         Route::delete('/image-gallery/images/{image}', [\App\Http\Controllers\Admin\ImageController::class, 'destroy'])->name('image-gallery.destroy');
+        
+        // Insurance routes
+        Route::get('/insurance', [InsuranceController::class, 'index'])->name('insurance');
+        Route::post('/insurance/page-info', [InsuranceController::class, 'updatePageInfo'])->name('insurance.page-info');
+        Route::post('/insurance/items', [InsuranceController::class, 'store'])->name('insurance.store');
+        Route::put('/insurance/items/{insurance}', [InsuranceController::class, 'update'])->name('insurance.update');
+        Route::delete('/insurance/items/{insurance}', [InsuranceController::class, 'destroy'])->name('insurance.destroy');
         
         // Testimonial routes
         Route::get('/testimonial', [\App\Http\Controllers\Admin\TestimonialController::class, 'index'])->name('testimonial');

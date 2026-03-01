@@ -345,6 +345,32 @@
 @endif
 
 
+@if(($sectionVisibility['insurance'] ?? true) && isset($insuranceItems) && count($insuranceItems) > 0)
+    <section class="insurance-section" style="padding: 80px 0; background-color: #ffffff;">
+        <div class="container">
+            <div class="section-header">
+                <h2>{{ $insurancePageInfo->page_header ?? 'Health Insurance' }}</h2>
+                @if(!empty($insurancePageInfo->page_title))
+                    <p>{{ $insurancePageInfo->page_title }}</p>
+                @endif
+            </div>
+            <div class="gallery-grid">
+                @foreach($insuranceItems as $item)
+                <div class="gallery-item">
+                    <img src="{{ $item->logo ? asset('storage/' . $item->logo) : 'https://via.placeholder.com/320x180?text=Insurance' }}" alt="{{ $item->title }}">
+                    <div class="gallery-overlay">
+                        <div class="gallery-content">
+                            <h3>{{ $item->title }}</h3>
+                            <a href="{{ $item->link }}" class="view-btn" style="display:inline-block;width:auto;height:auto;padding:8px 14px;border-radius:6px;line-height:1.2;font-weight:600;white-space:nowrap" target="_blank">Check Eligibility</a>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+@endif
+
 <!-- Start achievements Section -->
 @if($sectionVisibility['achievements'] ?? true)
 <div class="company-stats-section" style="

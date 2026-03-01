@@ -67,6 +67,7 @@
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle">Pages <i class="fas fa-chevron-down"></i></a>
                     <ul class="dropdown-menu">
+                        <li><a href="/insurance">Insurance</a></li>
                         <li><a href="/blog">Blog</a></li>
                         <li><a href="/video">Video</a></li>
                         <li><a href="/gallery">Image Gallery</a></li>

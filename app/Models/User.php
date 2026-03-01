@@ -84,6 +84,7 @@ class User extends Authenticatable
             'blog' => 'Blog',
             'video-gallery' => 'Video Gallery',
             'image-gallery' => 'Image Gallery',
+            'insurance' => 'Insurance',
             'testimonial' => 'Testimonial',
             'case-study' => 'Case Study',
             'pricing' => 'Pricing',

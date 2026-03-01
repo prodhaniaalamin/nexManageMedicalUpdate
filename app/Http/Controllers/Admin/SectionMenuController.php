@@ -17,6 +17,19 @@ class SectionMenuController extends Controller
             ['name' => 'doctors'],
             ['display_name' => 'Doctors Section', 'is_active' => true, 'sort_order' => 5]
         );
+        HomepageSection::firstOrCreate(
+            ['name' => 'insurance'],
+            ['display_name' => 'Insurance Section', 'is_active' => true, 'sort_order' => 6]
+        );
+        $pagesMenu = MenuItem::firstOrCreate(
+            ['name' => 'Pages', 'url' => '#'],
+            ['parent_id' => null, 'sort_order' => 7, 'is_active' => true]
+        );
+        $nextOrder = ((int) MenuItem::where('parent_id', $pagesMenu->id)->max('sort_order')) + 1;
+        MenuItem::firstOrCreate(
+            ['name' => 'Insurance', 'url' => '/insurance'],
+            ['parent_id' => $pagesMenu->id, 'sort_order' => max($nextOrder, 1), 'is_active' => true]
+        );
         $sections = HomepageSection::getOrderedSections();
         $menuItems = MenuItem::with('parent', 'children')->orderBy('sort_order')->get();
         $settings = WebsiteSetting::first();

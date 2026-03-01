@@ -124,7 +124,10 @@ class HomeController extends Controller
             $homeDoctors = [];
         }
         
-        return view('home', compact('settings', 'activeSlider', 'activePopup', 'clientsTitle', 'clientImages', 'aboutUs', 'services', 'portfolio', 'portfolioItems', 'categories', 'testimonials', 'pricings', 'blogs', 'blogCategories', 'pricingPageInfo', 'blogPageInfo', 'appointmentDoctors', 'homeDoctors', 'doctorsHeading', 'doctorsTitle'));
+        $insurancePageInfo = \App\Models\Insurance::getPageSettings();
+        $insuranceItems = \App\Models\Insurance::latest()->get(['logo', 'title', 'link']);
+        
+        return view('home', compact('settings', 'activeSlider', 'activePopup', 'clientsTitle', 'clientImages', 'aboutUs', 'services', 'portfolio', 'portfolioItems', 'categories', 'testimonials', 'pricings', 'blogs', 'blogCategories', 'pricingPageInfo', 'blogPageInfo', 'appointmentDoctors', 'homeDoctors', 'doctorsHeading', 'doctorsTitle', 'insurancePageInfo', 'insuranceItems'));
     }
 
     /**
@@ -660,6 +663,14 @@ class HomeController extends Controller
         $categories = \App\Models\ProductCategory::all();
         
         return view('product-detail', compact('settings', 'product', 'relatedProducts', 'categories'));
+    }
+
+    public function insurance()
+    {
+        $settings = WebsiteSetting::getSettings();
+        $pageInfo = \App\Models\Insurance::getPageSettings();
+        $items = \App\Models\Insurance::latest()->get();
+        return view('insurance', compact('settings', 'pageInfo', 'items'));
     }
 
     /**
